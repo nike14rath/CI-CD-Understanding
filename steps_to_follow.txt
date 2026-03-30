@@ -1,0 +1,10 @@
+1. to tell the github that you need to do Continuous Integration,
+you need to create a folder named: .github
+
+2. inside the .github > create one more folder named: workflows
+## makes sure that the spellings as same otherwise this will run properly.
+
+
+3. .github > workflows > <any_name>.yaml
+
+4. you can get a basic of the file yaml by going into the github action in the github and finding the python file there.

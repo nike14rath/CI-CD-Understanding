@@ -1,0 +1,40 @@
+name: CI Workflow
+
+# when you have to trigger the workflow 
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+# what jobs to run when the workflow is triggered
+jobs:
+
+  # define the OS on which the job will run
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v2  # this step is as it is, it checks out the code from the repository ---> No change
+
+    - name: Set up Python
+      uses: actions/setup-python@v2 # this step sets up the Python environment for the workflow, specifying the version of Python to use. In this case, it is set to use Python 3.9.
+      with:
+        python-version: '3.9'
+
+    # install the dependencies required for the project, which are pytest and streamlit in this case. It first upgrades pip to ensure that the latest version is used, and then installs the required packages.
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip  
+        pip install pytest streamlit
+    
+
+    # run the tests using pytest. It executes the command `pytest _test.py`, which runs the tests defined in the `_test.py` file. This step is crucial for ensuring that the code changes do not break any existing functionality and that all tests pass successfully.
+    - name: Run tests
+      run: |
+        pytest _test.py
+
+# you should avoid making any changes to the instructions but names can be changed as per your requirement.
